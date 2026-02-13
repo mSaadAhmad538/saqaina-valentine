@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For Saqaina ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(145deg, #1a0e12 0%, #2d1a22 40%, #4a2c34 100%);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 182, 193, 0.3);
+      animation: float 10s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .stage {
+      background: rgba(30, 15, 20, 0.85);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-radius: 35px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+      width: 100%;
+      max-width: 420px;
+      padding: 2.5rem 1.5rem;
+      position: relative;
+      z-index: 20;
+      text-align: center;
+    }
+
+    .illustration {
+      font-size: 5.5rem;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 0 20px #ff4d6d);
+    }
+
+    .message {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffe3e8;
+      margin-bottom: 2rem;
+      line-height: 1.3;
+      min-height: 85px;
+    }
+
+    .btn-container {
+      position: relative;
+      height: 180px; 
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+      transition: all 0.15s cubic-bezier(0.3, 0, 0.2, 1);
+      white-space: nowrap;
+    }
+
+    .btn-yes {
+      background: linear-gradient(145deg, #ff758c, #ff3b5c);
+      color: white;
+      z-index: 100;
+      box-shadow: 0 8px 15px rgba(255, 59, 92, 0.4);
+    }
+
+    .btn-no {
+      background: #3a2a30;
+      color: #ffccd5;
+      border: 1px solid rgba(255,255,255,0.1);
+      z-index: 50;
+      transform: translateX(85px); /* Initial position */
+    }
+
+    .kiss-scene {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: zoomIn 0.8s ease;
+    }
+
+    @keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .faces { font-size: 80px; margin-bottom: 20px; filter: drop-shadow(0 0 15px #ff4d6d); }
+    .boy { display: inline-block; animation: moveB 1.2s infinite alternate ease-in-out; }
+    .girl { display: inline-block; animation: moveG 1.2s infinite alternate ease-in-out; }
+    
+    @keyframes moveB { from { transform: translateX(0); } to { transform: translateX(20px); } }
+    @keyframes moveG { from { transform: translateX(0); } to { transform: translateX(-20px); } }
+
+    .hidden { display: none !important; }
+    
+    @media (max-width: 400px) {
+      .stage { padding: 2rem 1rem; }
+      .message { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-hearts" id="heartField"></div>
+
+  <audio id="romanticMusic" loop preload="auto" playsinline>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="stage">
+    <div id="content">
+      <div class="illustration" id="icon">🌹</div>
+      <div class="message" id="text">Saqaina ❤️, from the moment you entered my life… everything changed.</div>
+      <div class="btn-container" id="playground">
+        <button class="btn btn-yes" id="yesBtn">Yes ❤️</button>
+        <button class="btn btn-no" id="noBtn">No</button>
+      </div>
+    </div>
+
+    <div id="final" class="kiss-scene">
+      <div class="faces"><span class="boy">🤵🏻‍♂️</span><span class="girl">👰🏻‍♀️</span></div>
+      <div class="message" style="font-size: 1.9rem;">This kiss was always meant for you 💋</div>
+      <div style="font-family: 'Poppins'; font-size: 1.4rem; color: #ffccd5; font-weight: 600; letter-spacing: 1px;">MY SAQAINA, MY EVERYTHING.</div>
+    </div>
+  </div>
+
+  <script>
+    const steps = [
+      { t: "The world turned brighter, like a film in warm golden light...", i: "✨" },
+      { t: "Under the same moon, I wished for you before I even knew you.", i: "🌙" },
+      { t: "You are the poetry I never knew how to write, Saqaina.", i: "📜❤️" },
+      { t: "In your eyes, I finally found my forever home.", i: "🏠💕" },
+      { t: "Every heartbeat of mine now carries your name.", i: "💓" },
+      { t: "You're the missing piece my soul always searched for.", i: "🧩🌹" },
+      { t: "My love for you grows deeper with every sunrise.", i: "🌅" },
+      { t: "I want to grow old with you, hand in hand.", i: "👵🏻👴🏻" },
+      { t: "Will you be my Valentine, my wife, my eternity?", i: "💍✨" }
+    ];
+
+    let current = -1;
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const playground = document.getElementById('playground');
+    const music = document.getElementById('romanticMusic');
+
+    function moveNo() {
+      const pRect = playground.getBoundingClientRect();
+      const yRect = yesBtn.getBoundingClientRect();
+      const nRect = noBtn.getBoundingClientRect();
+
+      let newLeft, newTop;
+      let isOverlapping = true;
+
+      // Calculate safe position to avoid overlap with 'Yes'
+      while (isOverlapping) {
+        newLeft = Math.random() * (pRect.width - nRect.width);
+        newTop = Math.random() * (pRect.height - nRect.height);
+
+        const absNoLeft = pRect.left + newLeft;
+        const absNoTop = pRect.top + newTop;
+        const buffer = 25;
+
+        if (!(absNoLeft + nRect.width + buffer < yRect.left || 
+              absNoLeft - buffer > yRect.right || 
+              absNoTop + nRect.height + buffer < yRect.top || 
+              absNoTop - buffer > yRect.bottom)) {
+          isOverlapping = true;
+        } else {
+          isOverlapping = false;
+        }
+      }
+
+      noBtn.style.left = newLeft + 'px';
+      noBtn.style.top = newTop + 'px';
+      noBtn.style.transform = 'none';
+    }
+
+    noBtn.addEventListener('mouseover', moveNo);
+    noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); });
+
+    yesBtn.addEventListener('click', () => {
+      // Start music on the first Yes click to satisfy browser policies
+      if(music.paused) {
+        music.volume = 0.5;
+        music.play().catch(e => console.log("Playback failed:", e));
+      }
+
+      current++;
+      if(current < steps.length) {
+        document.getElementById('text').innerText = steps[current].t;
+        document.getElementById('icon').innerText = steps[current].i;
+        moveNo();
+      } else {
+        document.getElementById('content').classList.add('hidden');
+        document.getElementById('final').style.display = 'flex';
+      }
+    });
+
+    function createHeart() {
+      const field = document.getElementById('heartField');
+      const heart = document.createElement('span');
+      heart.className = 'heart'; heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = (Math.random() * 1 + 0.8) + 'rem';
+      field.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
